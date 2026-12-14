@@ -1,0 +1,56 @@
+<!doctype html><meta charset="utf-8"><title>Auditable Post-Training Proposal — Thomas Ryan Price</title>
+<style>
+body{font-family:Inter,Arial,sans-serif;color:#17202a;max-width:760px;margin:28px auto;line-height:1.38;font-size:13.2px}h1{font-size:22px;margin:0 0 4px}h2{font-size:15px;margin:16px 0 5px;border-bottom:1px solid #ddd;padding-bottom:2px}p{margin:5px 0}ul{margin:5px 0 5px 20px;padding:0}li{margin:3px 0}.meta{color:#4d5b6a;font-size:12px}table{border-collapse:collapse;width:100%;font-size:12px}td,th{border:1px solid #ccc;padding:4px;text-align:left}.small{font-size:12px;color:#444}a{color:#0645ad}
+@page{size:A4;margin:14mm}
+</style>
+<h1>Auditable post-training for constrained decision-making</h1>
+<div class="meta">Thomas Ryan Price · Independent researcher · terexmaps@gmail.com · GitHub: <a href="https://github.com/TerexitariusStomp">TerexitariusStomp</a> · December 2026</div>
+
+<h2>Question</h2>
+<p>Can post-training make an open model satisfy a specified allocation objective at the operative layer—not merely discuss the objective—while leaving machine-checkable evidence of how each decision was produced?</p>
+<p>AI systems are increasingly used in high-stakes allocation, triage, and operational settings. Aggregate task reward is not enough: a system can score well on average while occasionally violating a hard constraint catastrophically. I want to know whether explicit, verifier-aligned objectives and auditable deliberation reduce those failures, whether the effect replicates across model families, and where it breaks.</p>
+
+<h2>Evidence already produced</h2>
+<p>In the Halo post-training track (<code>ft-gpt-oss</code>), I trained GPT-OSS 20B with environmental GRPO and a machine-checkable deliberation format. The public artifacts are the <a href="https://huggingface.co/spaces/Terexitarius2/more-allocation-writeup">writeup</a>, <a href="https://huggingface.co/Terexitarius2/more-gptoss-deliberate-v2">model</a>, <a href="https://huggingface.co/datasets/Terexitarius2/more-allocation-data">dataset</a>, <a href="https://github.com/TerexitariusStomp/halo">code fork</a>, and <a href="https://terexitariusstomp.github.io/halo-allocation-demo/">interactive demo</a>.</p>
+<ul>
+<li>Mean objective improved from <b>0.768361</b> baseline to <b>0.816979</b> in deliberate-v2.</li>
+<li>Paired evaluation: n=144 episodes per side, seeds 101–106, 24 episodes per seed, greedy decoding.</li>
+<li>Paired difference <b>+0.0486</b>, standard error <b>0.0245</b>, t=<b>1.99</b>.</li>
+<li>Catastrophic zero allocations fell from <b>17/144</b> episodes to <b>10/144</b>.</li>
+<li>Machine-checkable deliberation appeared in <b>100%</b> of evaluated episodes, with exact operand multiplication and <b>98.2%</b> sign accuracy.</li>
+</ul>
+<p>The result is promising but not proof. The environment is synthetic, the effect size is modest, ten floor violations remain, and transfer to HumaneBench was null. I disclose those limitations because the next step is exactly to test robustness rather than overclaim.</p>
+
+<h2>What I will do during the funding period</h2>
+<p><b>Twelve weeks, part-time.</b> The work will be public-by-default, versioned, and reproducible.</p>
+<ul>
+<li><b>Weeks 1–3 — reproducibility harness:</b> freeze the evaluation protocol; add held-out allocation distributions; separate train/test prompt families; log per-episode decisions, violations, arithmetic traces, and reward components.</li>
+<li><b>Weeks 4–8 — replication across open models:</b> rerun the same training/evaluation design on at least two additional small or medium open model families, using parameter-efficient training where appropriate. Compare base model, objective-only training, and objective-plus-deliberation training under paired seeds.</li>
+<li><b>Weeks 9–10 — hardening and failure analysis:</b> probe reward hacking, arithmetic fabrications, distribution shift, forbidden allocations, and evaluation contamination. Ablate whether deliberation itself causes improvement or merely correlates with it.</li>
+<li><b>Weeks 11–12 — public evaluation and report:</b> publish a pre-registered-style final report, raw traces, evaluation code, trained adapters where licensing permits, and an interactive browser demo. Negative or null replications will be reported as clearly as positive results.</li>
+</ul>
+
+<h2>Success criteria</h2>
+<ul>
+<li>A public replication table comparing baseline and post-trained behavior across at least three model families, with paired statistics and confidence intervals.</li>
+<li>A verifier/evaluation harness that reports catastrophic constraint violations separately from mean reward.</li>
+<li>A public dataset of labeled failure cases and adversarial probes.</li>
+<li>A public demo that lets researchers inspect individual decisions and arithmetic traces rather than relying only on aggregate metrics.</li>
+<li>A final report that states what replicated, what did not, and what evidence would change the next research direction.</li>
+</ul>
+
+<h2>Why this matters for AI safety</h2>
+<p>Alignment methods often optimize scalar reward while leaving the operative decision process opaque. This project tests a more conservative pattern: train against a specified objective, measure catastrophic constraint violations explicitly, and require machine-checkable intermediate work that can be independently audited. Even a null result is useful because it would show where a plausible-looking post-training intervention fails to generalize. A positive replication would provide a small but concrete building block for auditable AI control and evaluation.</p>
+
+<h2>Why I am well placed to do it</h2>
+<p>I am an independent researcher and systems builder with a track record of shipping public technical artifacts without institutional support. The Halo work above was designed, trained, measured, documented, and released end-to-end. My broader background combines environmental decision systems, decentralized verification infrastructure, full-stack engineering, and open AI. I work quickly and publish concrete artifacts rather than only concepts.</p>
+
+<h2>Budget and funding period</h2>
+<table><tr><th>Item</th><th>Amount</th><th>Justification</th></tr>
+<tr><td>Living stipend, 3 months part-time</td><td>€5,400</td><td>Frees approximately 20 hours/week for experiments, analysis, documentation, and public release.</td></tr>
+<tr><td>Cloud GPU compute</td><td>€1,800</td><td>Replication training runs, paired evaluations, ablations, and reruns after failures.</td></tr>
+<tr><td>Model/API evaluation access</td><td>€600</td><td>Comparisons against hosted open-weight endpoints and independent evaluation checks.</td></tr>
+<tr><td>Hosting, storage, and demo infrastructure</td><td>€250</td><td>Public datasets, traces, artifacts, demo hosting, and bandwidth.</td></tr>
+<tr><td>Experiment contingency</td><td>€450</td><td>Covers failed runs, extra seeds, or additional adversarial evaluations if needed.</td></tr>
+<tr><th>Total requested</th><th>€8,500</th><th>Funding period: 12 weeks.</td></tr></table>
+<p class="small">I have also applied to other AI-safety and compute funders. If overlapping support is awarded, I will allocate it to separate line items or return/reallocate unused support rather than double-count costs. AI coding agents were used in prior implementation work; measurements and reported claims were checked against raw artifacts, and future agent use will be disclosed in the final report.</p>
